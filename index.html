@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vayyo · Become a volunteer</title>
+<meta name="description" content="Vayyo helps people in Kerala travel together in safe groups. Help start it in your panchayat.">
+<meta property="og:title" content="Vayyo · Become a volunteer">
+<meta property="og:description" content="Help start Vayyo, the Kerala travel-buddy app, in your panchayat.">
+<link rel="icon" href="icon.png">
+<style>
+:root{--bg:#F6F4EE;--card:#fff;--ink:#13201A;--soft:#3E4A44;--muted:#5B6660;--line:#E4E0D6;--field:#DAD6CB;--green:#0E5B40;--greenSoft:#E3EFE8;--accent:#E9A23B;--danger:#B3261E;--dangerSoft:#F9E1DF;--onGreen:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#0F1613;--card:#18221D;--ink:#ECEFEA;--soft:#C7D0CA;--muted:#9AA69F;--line:#26332C;--field:#33423A;--green:#3FAE7E;--greenSoft:#1C3529;--danger:#E5675F;--dangerSoft:#3A1E1C;--onGreen:#0F1613}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Malayalam",sans-serif}
+main{max-width:520px;margin:0 auto;padding:24px 18px 56px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px}
+.brand img{width:36px;height:36px;border-radius:9px}
+.brand span{color:var(--muted);font-weight:500;font-size:14px}
+h1{font-size:30px;line-height:1.15;margin:26px 0 8px;letter-spacing:-.02em;text-wrap:balance}
+.ml{color:var(--soft);margin:0 0 6px}
+.lead{color:var(--soft);margin:0 0 20px}
+ul.what{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:8px}
+ul.what li{background:var(--greenSoft);border-radius:12px;padding:10px 14px;color:var(--ink)}
+form,.done{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+label.f{display:block;font-weight:600;margin:16px 0 6px}
+label.f:first-of-type{margin-top:0}
+label.f small{display:block;font-weight:400;color:var(--muted)}
+input[type=text],input[type=tel],select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--field);border-radius:12px;padding:12px 14px}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+textarea{min-height:84px;resize:vertical}
+.opt{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--field);border-radius:12px;padding:12px 14px;margin-top:8px;cursor:pointer}
+.opt input{width:20px;height:20px;margin-top:2px;accent-color:var(--green);flex:none}
+.opt b{display:block;font-weight:600}
+.opt small{color:var(--muted)}
+.hp{position:absolute;left:-9999px}
+button{width:100%;margin-top:20px;font:inherit;font-weight:700;color:var(--onGreen);background:var(--green);border:0;border-radius:14px;padding:15px;cursor:pointer}
+button[disabled]{opacity:.6;cursor:default}
+.err{display:none;background:var(--dangerSoft);color:var(--danger);border-radius:12px;padding:10px 14px;margin-top:16px;font-weight:500}
+.err.on{display:block}
+.note{color:var(--muted);font-size:14px;margin:14px 0 0}
+.done{display:none;text-align:center;padding:30px 20px}
+.done h2{margin:0 0 8px;font-size:24px}
+.done p{margin:0;color:var(--soft)}
+</style>
+</head>
+<body>
+<main>
+  <div class="brand"><img src="icon.png" alt=""> Vayyo <span>Kerala</span></div>
+
+  <h1>Help start Vayyo where you live</h1>
+  <p class="ml" lang="ml">നിങ്ങളുടെ നാട്ടിൽ വയ്യോ തുടങ്ങാൻ സഹായിക്കൂ</p>
+  <p class="lead">Vayyo is a free app where people in Kerala travel together in small, safe groups. We are starting in Malappuram and need a few volunteers in each panchayat.</p>
+
+  <ul class="what">
+    <li>We call you once to explain. No money is asked from you.</li>
+    <li>You choose how much you help.</li>
+  </ul>
+
+  <form id="form" novalidate>
+    <label class="f" for="name">Your name <small lang="ml">പേര്</small></label>
+    <input id="name" type="text" autocomplete="name" maxlength="60" required>
+
+    <label class="f" for="phone">Phone number <small lang="ml">ഫോൺ നമ്പർ · 10 digits</small></label>
+    <input id="phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="14" placeholder="98470 12345" required>
+
+    <label class="f" for="district">District <small lang="ml">ജില്ല</small></label>
+    <select id="district"></select>
+
+    <label class="f" for="local">Panchayat or municipality <small lang="ml">പഞ്ചായത്ത് / മുനിസിപ്പാലിറ്റി</small></label>
+    <input id="local" type="text" maxlength="60" placeholder="Areekode" required>
+
+    <label class="f" id="helpLabel">How can you help? <small lang="ml">എങ്ങനെ സഹായിക്കാം?</small></label>
+    <div role="group" aria-labelledby="helpLabel">
+      <label class="opt"><input type="checkbox" name="help" value="spread" checked><span><b>Tell people near me</b><small>Friends, college, clubs, WhatsApp groups.</small></span></label>
+      <label class="opt"><input type="checkbox" name="help" value="host"><span><b>Host the first trips</b><small>Post a trip from my area and lead the group.</small></span></label>
+      <label class="opt"><input type="checkbox" name="help" value="check"><span><b>Check meeting points</b><small>Visit a bus stand or station and confirm it is safe.</small></span></label>
+    </div>
+
+    <label class="f" for="note">Anything to add? <small>Optional</small></label>
+    <textarea id="note" maxlength="500"></textarea>
+
+    <label class="hp" aria-hidden="true">Leave this empty <input id="website" type="text" tabindex="-1" autocomplete="off"></label>
+
+    <div class="err" id="err" role="alert"></div>
+    <button id="send" type="submit">Count me in</button>
+    <p class="note">We use your number only to call you about volunteering for Vayyo. We do not share it.</p>
+  </form>
+
+  <div class="done" id="done" role="status">
+    <h2 id="doneTitle">Thank you. You are in.</h2>
+    <p id="doneText">We will call you in the next few days.</p>
+    <p class="ml" lang="ml" style="margin-top:10px">നന്ദി. ഞങ്ങൾ ഉടൻ വിളിക്കാം.</p>
+  </div>
+</main>
+<script>
+const URL_ = 'https://tczxgicnnzrkbbdbjbll.supabase.co/rest/v1/volunteer_leads';
+const KEY = 'sb_publishable_RsYOQAqhULKd5usY_S5ZeA_MhWlNss6';
+const DISTRICTS = ['Malappuram','Kozhikode','Wayanad','Palakkad','Thrissur','Kannur','Ernakulam','Idukki','Alappuzha','Kottayam','Pathanamthitta','Kollam','Thiruvananthapuram','Kasaragod'];
+const $ = (id) => document.getElementById(id);
+$('district').innerHTML = DISTRICTS.map((d) => `<option>${d}</option>`).join('');
+
+function fail(msg, el) { $('err').textContent = msg; $('err').classList.add('on'); if (el) el.focus(); }
+function finish(already) {
+  if (already) { $('doneTitle').textContent = 'You are already on the list.'; $('doneText').textContent = 'We have your number and will call you.'; }
+  $('form').style.display = 'none'; $('done').style.display = 'block'; $('done').scrollIntoView({ block: 'center' });
+}
+
+$('form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  $('err').classList.remove('on');
+  const name = $('name').value.trim();
+  let phone = $('phone').value.replace(/\D/g, '');
+  if (phone.length === 12 && phone.startsWith('91')) phone = phone.slice(2);
+  if (phone.length === 11 && phone.startsWith('0')) phone = phone.slice(1);
+  const local = $('local').value.trim();
+  const help = [...document.querySelectorAll('input[name=help]:checked')].map((x) => x.value);
+  if (name.length < 2) return fail('Write your name.', $('name'));
+  if (!/^[6-9]\d{9}$/.test(phone)) return fail('Write a 10-digit mobile number.', $('phone'));
+  if (local.length < 2) return fail('Write the name of your panchayat or municipality.', $('local'));
+  if (!help.length) return fail('Pick at least one way you can help.');
+  if ($('website').value) return finish(false); // a robot filled the hidden box
+
+  $('send').disabled = true; $('send').textContent = 'Sending…';
+  try {
+    const r = await fetch(URL_, {
+      method: 'POST',
+      headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+      body: JSON.stringify({ name, phone, district: $('district').value, local_body: local, help, note: $('note').value.trim() || null }),
+    });
+    if (r.ok) return finish(false);
+    if (r.status === 409) return finish(true);
+    throw new Error(String(r.status));
+  } catch (x) {
+    $('send').disabled = false; $('send').textContent = 'Count me in';
+    fail('Could not send. Check your internet and try again.');
+  }
+});
+</script>
+</body>
+</html>
